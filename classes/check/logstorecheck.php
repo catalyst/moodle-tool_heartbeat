@@ -15,6 +15,7 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 namespace tool_heartbeat\check;
+
 use core\check\check;
 use core\check\result;
 

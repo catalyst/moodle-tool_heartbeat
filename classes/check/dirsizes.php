@@ -23,6 +23,7 @@
  */
 
 namespace tool_heartbeat\check;
+
 use core\check\check;
 use core\check\result;
 

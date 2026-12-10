@@ -33,6 +33,7 @@
  * @copyright  2019 Peter Burnett <peterburnett@catalyst-au.net>
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+
 // @codingStandardsIgnoreStart
 // Ignore required to skip codechecker error for no config.php load in class.
 $dirroot = __DIR__ . '/../../../';
