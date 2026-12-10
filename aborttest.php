@@ -114,9 +114,9 @@ EOF;
         $progressbar->update_full($c, sprintf('%.1f%% - %0.1f seconds', $c, microtime(true) - $start));
         $SESSION->abortprogress = $c;
         if (connection_status() != CONNECTION_NORMAL) {
-            // @codingStandardsIgnoreStart
+            // phpcs:disable moodle.PHP.ForbiddenFunctions.FoundWithAlternative
             error_log("Aborting stage 1 at $c %");
-            // @codingStandardsIgnoreEnd
+            // phpcs:enable moodle.PHP.ForbiddenFunctions.FoundWithAlternative
         }
     }
     $SESSION->abortprogress = 100;

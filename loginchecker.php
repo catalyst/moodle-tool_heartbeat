@@ -30,12 +30,12 @@
  *
  */
 
-// @codingStandardsIgnoreStart
+// phpcs:disable moodle.Files.MoodleInternal.MoodleInternalGlobalState
 defined('MOODLE_INTERNAL');
 
 // We want this to run regardless if there are any pending upgrades.
 define('NO_UPGRADE_CHECK', true);
-// @codingStandardsIgnoreEnd
+// phpcs:enable moodle.Files.MoodleInternal.MoodleInternalGlobalState
 
 $options = [
     'help' => false,

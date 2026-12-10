@@ -26,7 +26,7 @@
  *  - https://nagios-plugins.org/doc/guidelines.html#PLUGOUTPUT
  */
 
-// @codingStandardsIgnoreStart
+// phpcs:disable moodle.Files.MoodleInternal.MoodleInternalGlobalState
 define('NO_UPGRADE_CHECK', true);
 define('NO_MOODLE_COOKIES', true);
 
@@ -150,7 +150,7 @@ use tool_heartbeat\lib;
 
 global $PAGE;
 
-if (isset($CFG->mnet_dispatcher_mode) and $CFG->mnet_dispatcher_mode !== 'off') {
+if (isset($CFG->mnet_dispatcher_mode) && $CFG->mnet_dispatcher_mode !== 'off') {
     // This is a core bug workaround, see MDL-77247 for more details.
     require_once($CFG->dirroot . '/mnet/lib.php');
 }

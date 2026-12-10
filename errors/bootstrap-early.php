@@ -22,7 +22,7 @@
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-// @codingStandardsIgnoreStart
+// phpcs:disable moodle.Files.MoodleInternal.MoodleInternalGlobalState
 define('NO_OUTPUT_BUFFERING', true);
 
 global $CFG;
@@ -30,7 +30,7 @@ if (!isset($CFG)) {
     $CFG = new stdClass();
 }
 
-// @codingStandardsIgnoreEnd
+// phpcs:enable moodle.Files.MoodleInternal.MoodleInternalGlobalState
 
 // Setup a fake, but incomplete config.php file.
 

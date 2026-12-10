@@ -85,9 +85,9 @@ class lib {
                 'cachedvalueimmediatelyafterwrite' => $readbackvalue,
                 'where' => $where,
         ];
-        // @codingStandardsIgnoreStart
+        // phpcs:disable moodle.PHP.ForbiddenFunctions.FoundWithAlternative
         error_log("Heartbeat cache was updated/pinged: " . json_encode($details));
-        // @codingStandardsIgnoreEnd
+        // phpcs:enable moodle.PHP.ForbiddenFunctions.FoundWithAlternative
     }
 
     /**
@@ -102,9 +102,9 @@ class lib {
                 'valueincache' => $valueincache,
                 'where' => $where,
         ];
-        // @codingStandardsIgnoreStart
+        // phpcs:disable moodle.PHP.ForbiddenFunctions.FoundWithAlternative
         error_log("Heartbeat cache was checked: " . json_encode($details));
-        // @codingStandardsIgnoreEnd
+        // phpcs:enable moodle.PHP.ForbiddenFunctions.FoundWithAlternative
     }
 
     /**
@@ -136,9 +136,9 @@ class lib {
 
             // Don't error log during unit tests.
             if (!PHPUNIT_TEST) {
-                // @codingStandardsIgnoreStart
+                // phpcs:disable moodle.PHP.ForbiddenFunctions.FoundWithAlternative
                 error_log("Heartbeat error log test $now, next test expected in $period");
-                // @codingStandardsIgnoreEnd
+                // phpcs:enable moodle.PHP.ForbiddenFunctions.FoundWithAlternative
             }
         }
     }

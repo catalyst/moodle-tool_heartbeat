@@ -24,9 +24,9 @@
 
 define('NO_OUTPUT_BUFFERING', true);
 
-// @codingStandardsIgnoreStart
+// phpcs:disable moodle.PHP.ForbiddenFunctions.FoundWithAlternative
 require(__DIR__ . '/../../../../config.php');
-// @codingStandardsIgnoreEnd
+// phpcs:enable moodle.PHP.ForbiddenFunctions.FoundWithAlternative
 
 require_login();
 require_capability('moodle/site:config', context_system::instance());
@@ -39,9 +39,9 @@ echo "This is an ok page which emits notices and warnings, and error logs";
 trigger_error("This is a notice", E_USER_NOTICE);
 trigger_error("This is a warning", E_USER_WARNING);
 
-// @codingStandardsIgnoreStart
+// phpcs:disable moodle.PHP.ForbiddenFunctions.FoundWithAlternative
 error_log("This is an error_log");
 error_log("This is another error_log");
 error_log("This is an error_log\n with multiple lines");
-// @codingStandardsIgnoreEnd
+// phpcs:enable moodle.PHP.ForbiddenFunctions.FoundWithAlternative
 file_put_contents("php://stderr", "This writing to php://stderr");

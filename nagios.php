@@ -34,7 +34,7 @@
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-// @codingStandardsIgnoreStart
+// phpcs:disable moodle.Files.MoodleInternal.MoodleInternalGlobalState
 // Ignore required to skip codechecker error for no config.php load in class.
 $dirroot = __DIR__ . '/../../../';
 if (substr($_SERVER['SCRIPT_FILENAME'], -42) == '/public/admin/tool/heartbeat/croncheck.php') {
@@ -42,7 +42,7 @@ if (substr($_SERVER['SCRIPT_FILENAME'], -42) == '/public/admin/tool/heartbeat/cr
     $dirroot = __DIR__ . '/../../../../';
 }
 require_once($dirroot . 'config.php');
-// @codingStandardsIgnoreEnd
+// phpcs:enable moodle.Files.MoodleInternal.MoodleInternalGlobalState
 $format = '%b %d %H:%M:%S';
 $now = userdate(time(), $format);
 
