@@ -26,7 +26,7 @@
 define('NO_MOODLE_COOKIES', true);
 // @codingStandardsIgnoreStart
 // Ignore required to skip codechecker error for no config.php load in class.
-require_once(__DIR__.'/nagios.php');
+require_once(__DIR__ . '/nagios.php');
 // @codingStandardsIgnoreEnd
 tool_heartbeat\lib::validate_ip_against_config();
 

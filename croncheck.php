@@ -26,7 +26,6 @@
  *  - https://nagios-plugins.org/doc/guidelines.html#PLUGOUTPUT
  */
 
-
 // @codingStandardsIgnoreStart
 define('NO_UPGRADE_CHECK', true);
 define('NO_MOODLE_COOKIES', true);
@@ -95,7 +94,7 @@ if ($climaintenancefile !== false) {
     $plaintext = html_entity_decode(strip_tags($html));
 
     // Collapse whitespace: trim each line and drop blank lines left over from stripped block-level tags.
-    $lines = array_filter(array_map('trim', explode("\n", $plaintext)), function($line) {
+    $lines = array_filter(array_map('trim', explode("\n", $plaintext)), function ($line) {
         return $line !== '';
     });
     $plaintext = implode("\n", $lines);
@@ -153,7 +152,7 @@ global $PAGE;
 
 if (isset($CFG->mnet_dispatcher_mode) and $CFG->mnet_dispatcher_mode !== 'off') {
     // This is a core bug workaround, see MDL-77247 for more details.
-    require_once($CFG->dirroot.'/mnet/lib.php');
+    require_once($CFG->dirroot . '/mnet/lib.php');
 }
 
 // Start output buffering. This stops for e.g. debugging messages from breaking the output.
@@ -168,14 +167,14 @@ $messages = checker::get_check_messages($filterids);
 $PAGE->set_context(\context_system::instance());
 
 // Indent the messages.
-$msg = array_map(function($message) {
+$msg = array_map(function ($message) {
     global $OUTPUT;
 
     $spacer = '    ';
 
     // Add the spacer to the start of each message line.
     $indentedlines = explode("\n", $message->message);
-    $indentedlines = array_map(function($line) use ($spacer) {
+    $indentedlines = array_map(function ($line) use ($spacer) {
         return $spacer . $line;
     }, $indentedlines);
 

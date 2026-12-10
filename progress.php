@@ -21,6 +21,7 @@
  * @copyright  2017 Brendan Heywood <brendan@catalyst-au.net>
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+
 define('NO_OUTPUT_BUFFERING', true); // Progress bar is used here.
 
 // @codingStandardsIgnoreStart
