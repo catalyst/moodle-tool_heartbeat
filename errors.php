@@ -22,9 +22,9 @@
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-// @codingStandardsIgnoreStart
+// phpcs:disable moodle.Commenting.MissingDocblock.File
 require_once('../../../config.php');
-// @codingStandardsIgnoreEnd
+// phpcs:enable moodle.Commenting.MissingDocblock.File
 
 require_login();
 require_capability('moodle/site:config', context_system::instance());
@@ -35,7 +35,7 @@ $PAGE->set_context($syscontext);
 echo $OUTPUT->header();
 echo $OUTPUT->heading('Tests for all errors in the whole stack');
 
-// @codingStandardsIgnoreStart
+// phpcs:disable moodle.Commenting.MissingDocblock.File
 ?>
 <h3>Moodle high level errors</h3>
 <p>These should all use the moodle theme</p>
@@ -79,7 +79,7 @@ echo $OUTPUT->heading('Tests for all errors in the whole stack');
 <li>A bunch of different ways to all emit an error to log files or syslog <a href="errors/error_log.php">error_log.php</a></li>
 
 <?php
-// @codingStandardsIgnoreEnd
+// phpcs:enable moodle.Commenting.MissingDocblock.File
 
 echo $OUTPUT->footer();
 

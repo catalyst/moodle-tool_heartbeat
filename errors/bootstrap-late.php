@@ -24,12 +24,12 @@
 
 define('NO_OUTPUT_BUFFERING', true);
 
-// @codingStandardsIgnoreStart
+// phpcs:disable moodle.Files.MoodleInternal.MoodleInternalGlobalState
 global $CFG;
 if (!isset($CFG)) {
     $CFG = new stdClass();
 }
-// @codingStandardsIgnoreEnd
+// phpcs:enable moodle.Files.MoodleInternal.MoodleInternalGlobalState
 
 // Setup a fake, but incomplete config.php file.
 $CFG->dataroot = '/tmp';

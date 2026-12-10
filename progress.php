@@ -24,14 +24,14 @@
 
 define('NO_OUTPUT_BUFFERING', true); // Progress bar is used here.
 
-// @codingStandardsIgnoreStart
+// phpcs:disable moodle.Files.MoodleInternal.MoodleInternalGlobalState
 // Ignore expected config.php inclusion for $argv as CLI_SCRIPT must be defined first.
 if (isset($argv)) {
     define('CLI_SCRIPT', true);
 }
 // Ignore expected login check.
 require(__DIR__ . '/../../../config.php');
-// @codingStandardsIgnoreEnd
+// phpcs:enable moodle.Files.MoodleInternal.MoodleInternalGlobalState
 
 tool_heartbeat\lib::validate_ip_against_config();
 
