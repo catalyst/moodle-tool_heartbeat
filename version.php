@@ -24,8 +24,9 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-$plugin->version   = 2025121620;
-$plugin->release   = 2025121620; // Match release exactly to version.
+$plugin->version   = 2025121621;
+$plugin->release   = 2025121621; // Match release exactly to version.
+$plugin->package = 'Catalyst core plugins';
 $plugin->requires  = 2020061500; // Support for 3.9 and above, due to the Check API.
 $plugin->supported = [39, 503];
 $plugin->component = 'tool_heartbeat';
