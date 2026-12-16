@@ -70,7 +70,7 @@ class rangerequestcheck extends check {
     public function get_result(): result {
         $failures = [];
         $table = new \html_table();
-        $table->head = ['URL', 'Sent', 'Expected HTTP code', 'Expected body', 'Got'];
+        $table->head = ['URL', 'Sent', 'Expected HTTP code', 'Expected body', 'Actual HTTP code', 'Actual body'];
         $table->attributes['class'] = 'generaltable';
 
         foreach ($this->get_urls() as $url) {
@@ -122,11 +122,10 @@ class rangerequestcheck extends check {
 
         $ok = $response !== false && $info['http_code'] === 206 && $info['size_download'] == self::EXPECTED_BYTES;
 
-        $got = '';
+        $gotbody = s($info['size_download'] . ' bytes');
         if (!$ok) {
             $headers = $response !== false ? trim(substr($response, 0, $info['header_size'])) : '';
-            $got = \html_writer::tag('pre', s($error !== '' ? $error : $headers) .
-                "\nBody bytes: " . s($info['size_download']));
+            $gotbody .= \html_writer::tag('pre', s($error !== '' ? $error : $headers));
         }
 
         $row = [
@@ -134,7 +133,8 @@ class rangerequestcheck extends check {
             'Range: bytes=' . self::RANGE,
             '206',
             self::EXPECTED_BYTES . ' bytes',
-            $got,
+            s($info['http_code']),
+            $gotbody,
         ];
 
         return [[

@@ -1,5 +1,11 @@
 # Changelog
 
+## [2025121622] - 2026-12-16
+
+### Changed
+
+- Show the response code and size for each range request check, even when it passes.
+
 ## [2025121620] - 2026-12-13
 
 ### Added
