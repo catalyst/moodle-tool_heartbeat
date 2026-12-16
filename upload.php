@@ -28,17 +28,12 @@
  *
  */
 
-// @codingStandardsIgnoreStart
 require(__DIR__ . '/../../../config.php');
-// @codingStandardsIgnoreEnd
 
 require_login();
 require_capability('moodle/site:config', \core\context\system::instance());
 
-// @codingStandardsIgnoreStart
-// Ignore Statement to skip codechecker needing require config.php first.
 $starttime = microtime(true);
-// @codingStandardsIgnoreEnd
 $putdata = fopen("php://input", "r");
 $totalbytes = 0;
 while ($data = fread($putdata, 1024 * 4)) {

@@ -24,9 +24,9 @@
 
 define('NO_OUTPUT_BUFFERING', true);
 
-// @codingStandardsIgnoreStart
+// phpcs:disable moodle.Files.RequireLogin.Missing
 require(__DIR__ . '/../../../../config.php');
-// @codingStandardsIgnoreEnd
+// phpcs:enable moodle.Files.RequireLogin.Missing
 
 require_login();
 require_capability('moodle/site:config', context_system::instance());
