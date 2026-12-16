@@ -24,15 +24,16 @@
 
 define('NO_OUTPUT_BUFFERING', true);
 
-// @codingStandardsIgnoreStart
+// phpcs:disable moodle.Files.RequireLogin.Missing
 require(__DIR__ . '/../../../../config.php');
-// @codingStandardsIgnoreEnd
+// phpcs:enable moodle.Files.RequireLogin.Missing
 
 // So we don't  brick our session.
 \core\session\manager::write_close();
 
-echo "This is a broken page";
-
-echo "This line doesn't close the double quote on purpose
-
-
+// Evaluating a string gives a genuine PHP compile error without breaking linters on this file.
+// Moodle's exception handler would turn the ParseError into an error page, but we want the raw PHP fatal.
+restore_exception_handler();
+// phpcs:disable moodle.PHP.ForbiddenTokens.Found
+eval('echo "This is a broken page"; echo "This line doesn\'t close the double quote on purpose');
+// phpcs:enable moodle.PHP.ForbiddenTokens.Found

@@ -34,7 +34,7 @@ define('NO_MOODLE_COOKIES', true);
 $isweb = !isset($argv);
 $iscli = !$isweb;
 
-// CLI must define this before including config.php
+// CLI must define this before including config.php.
 if ($iscli) {
     define('CLI_SCRIPT', true);
 }
@@ -89,7 +89,7 @@ if ($climaintenancefile !== false) {
 
     // Moodle libraries aren't loaded yet at this point, so use plain PHP to strip the HTML.
     $html = file_get_contents($climaintenancefile);
-    // strip_tags() does not remove the contents of style/script/title tags, so remove those blocks first.
+    // The strip_tags() function does not remove the contents of style/script/title tags, so remove those blocks first.
     $html = preg_replace('#<(style|script|title)\b[^>]*>.*?</\1>#is', '', $html);
     $plaintext = html_entity_decode(strip_tags($html));
 
