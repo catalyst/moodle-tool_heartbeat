@@ -24,8 +24,8 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-$plugin->version   = 2025121622;
-$plugin->release   = 2025121622; // Match release exactly to version.
+$plugin->version   = 2025121623;
+$plugin->release   = 2025121623; // Match release exactly to version.
 $plugin->package = 'Catalyst core plugins';
 $plugin->requires  = 2020061500; // Support for 3.9 and above, due to the Check API.
 $plugin->supported = [39, 503];
