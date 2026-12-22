@@ -42,9 +42,17 @@ $PAGE->set_cacheable(false);
 echo $OUTPUT->header();
 echo $OUTPUT->heading(get_string('progress', 'tool_heartbeat'));
 echo html_writer::tag('p', get_string('progresshelp', 'tool_heartbeat'));
+// The help text has no trailing newline, so start the bar on its own line.
+echo "\n";
+echo $OUTPUT->footer();
+// A second bar which should run for 10 seconds but fails after 3.
+if (!CLI_SCRIPT) {
+    // The page has already been closed, so write the second bar back into the main region.
+    echo $OUTPUT->select_element_for_append();
+}
+
 $progressbar = new progress_bar();
 $progressbar->create();
-echo $OUTPUT->footer();
 
 // Total should be 10 seconds. This has been tuned a few times and the
 // story here is there is an intermittent slowness somewhere in the stack
@@ -58,3 +66,30 @@ for ($c = 1; $c <= 100; $c += .3) {
     $progressbar->update_full(sprintf('%.1f', $c), sprintf("You are up to %.1f out of 100", $c));
 }
 $progressbar->update_full($c, sprintf("You are up to %.1f out of 100", $c));
+
+$errorbar = new progress_bar();
+$errorbar->create();
+$errorbar->update_full(0, 'Starting');
+for ($i = 1; $i <= 100; $i++) {
+    usleep(100000);
+    $errorbar->update_full($i, sprintf("Running %d out of 100", $i));
+    if ($i == 30) {
+        $errorbar->error('Something went wrong after 3 seconds');
+        break;
+    }
+}
+
+// A third bar which stops part way, without erroring, after 3 seconds.
+$stopbar = new progress_bar();
+if (method_exists($stopbar, 'stop')) {
+    $stopbar->create();
+    $stopbar->update_full(0, 'Starting');
+    for ($i = 1; $i <= 100; $i++) {
+        usleep(100000);
+        $stopbar->update_full($i, sprintf("Running %d out of 100", $i));
+        if ($i == 30) {
+            $stopbar->stop('Stopped early after 3 seconds');
+            break;
+        }
+    }
+}
