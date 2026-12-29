@@ -17,6 +17,7 @@
 namespace tool_heartbeat;
 
 use core\check\result;
+use PHPUnit\Framework\Attributes\CoversClass;
 use tool_heartbeat\check\scheduledqueue;
 
 /**
@@ -25,8 +26,8 @@ use tool_heartbeat\check\scheduledqueue;
  * @package   tool_heartbeat
  * @copyright 2026 Brendan Heywood <brendan@catalyst-au.net>
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- * @covers    \tool_heartbeat\check\scheduledqueue
  */
+#[CoversClass(scheduledqueue::class)]
 final class scheduledqueue_test extends \advanced_testcase {
     /** A real scheduled task classname guaranteed to exist. */
     private const TASK = '\\core\\task\\session_cleanup_task';

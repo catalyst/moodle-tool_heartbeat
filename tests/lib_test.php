@@ -16,6 +16,8 @@
 
 namespace tool_heartbeat;
 
+use PHPUnit\Framework\Attributes\CoversMethod;
+
 /**
  * Test class for tool_heartbeat\lib
  *
@@ -24,10 +26,11 @@ namespace tool_heartbeat;
  * @copyright 2022, Catalyst IT
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+#[CoversMethod(lib::class, 'get_allowed_ips')]
+#[CoversMethod(lib::class, 'process_error_log_ping')]
 final class lib_test extends \advanced_testcase {
     /**
      * Test lib::test_get_allowed_ips()
-     * @covers \tool_heartbeat\lib::test_get_allowed_ips
      */
     public function test_get_allowed_ips(): void {
         $this->resetAfterTest();
@@ -92,26 +95,25 @@ final class lib_test extends \advanced_testcase {
     /**
      * Tests process_error_log_ping function
      *
-     * @param int|null $errorloglastpinged next error value to set
-     * @param int|null $errorlog error log value to set
-     * @param int|null $expectedtime the time expected to be set
-     * @param int $testtime time to use for unit test (so it is deterministic)
-     * @dataProvider process_error_log_ping_provider
-     * @covers \tool_heartbeat\lib::process_error_log_ping
+     * The plugin supports Moodle versions that ignore PHPUnit attributes, so the
+     * provider is iterated directly rather than via #[DataProvider].
      */
-    public function test_process_error_log_ping(?int $errorloglastpinged, ?int $errorlog, ?int $expectedtime, int $testtime): void {
+    public function test_process_error_log_ping(): void {
         $this->resetAfterTest(true);
-        set_config('errorloglastpinged', $errorloglastpinged, 'tool_heartbeat');
-        set_config('errorlog', $errorlog, 'tool_heartbeat');
-        lib::process_error_log_ping($testtime);
 
-        $valueafter = get_config('tool_heartbeat', 'errorloglastpinged');
+        foreach (self::process_error_log_ping_provider() as $casename => $case) {
+            set_config('errorloglastpinged', $case['errorloglastpinged'], 'tool_heartbeat');
+            set_config('errorlog', $case['errorlog'], 'tool_heartbeat');
+            lib::process_error_log_ping($case['testtime']);
 
-        // Assert the time was not set at all.
-        if (is_null($expectedtime)) {
-            $this->assertFalse($valueafter);
-        } else {
-            $this->assertEquals($expectedtime, $valueafter);
+            $valueafter = get_config('tool_heartbeat', 'errorloglastpinged');
+
+            // Assert the time was not set at all.
+            if (is_null($case['expectedtime'])) {
+                $this->assertFalse($valueafter, 'Case ' . $casename);
+            } else {
+                $this->assertEquals($case['expectedtime'], $valueafter, 'Case ' . $casename);
+            }
         }
     }
 }

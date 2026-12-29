@@ -17,6 +17,8 @@
 namespace tool_heartbeat;
 
 use core\check\result;
+use PHPUnit\Framework\Attributes\CoversMethod;
+use tool_heartbeat\check\tasklatencycheck;
 
 /**
  * Test class for tool_heartbeat\task\tasklatencycheck
@@ -26,11 +28,10 @@ use core\check\result;
  * @copyright 2022, Catalyst IT
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+#[CoversMethod(tasklatencycheck::class, 'get_result')]
 final class tasklatencycheck_test extends \advanced_testcase {
     /**
      * Test check for tasks start time delay.
-     *
-     * @covers \tool_heartbeat\task\tasklatencycheck::get_result
      */
     public function test_start_time_drift(): void {
         if (!class_exists('core\check\check')) {
@@ -91,8 +92,6 @@ final class tasklatencycheck_test extends \advanced_testcase {
 
     /**
      * Test check for tasks not running.
-     *
-     * @covers \tool_heartbeat\task\tasklatencycheck::get_result
      */
     public function test_task_not_run(): void {
         if (!class_exists('core\check\check')) {
@@ -152,8 +151,6 @@ final class tasklatencycheck_test extends \advanced_testcase {
 
     /**
      * Test check for task duration.
-     *
-     * @covers \tool_heartbeat\task\tasklatencycheck::get_result
      */
     public function test_task_run_duration(): void {
         if (!class_exists('core\check\check')) {
