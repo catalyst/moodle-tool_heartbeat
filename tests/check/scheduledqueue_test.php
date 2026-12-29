@@ -20,6 +20,9 @@ use core\check\result;
 use PHPUnit\Framework\Attributes\CoversClass;
 use tool_heartbeat\check\scheduledqueue;
 
+// PHPUnit attributes are plain comments on PHP < 8.0, so the PHPCompatibility warning is safe to ignore.
+// phpcs:disable PHPCompatibility.Attributes.NewAttributes
+
 /**
  * Unit tests for tool_heartbeat\check\scheduledqueue
  *

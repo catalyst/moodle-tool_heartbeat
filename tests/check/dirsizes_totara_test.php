@@ -19,6 +19,9 @@ namespace tool_heartbeat\check;
 use PHPUnit\Framework\Attributes\CoversMethod;
 use tool_heartbeat\check\dirsizes;
 
+// PHPUnit attributes are plain comments on PHP < 8.0, so the PHPCompatibility warning is safe to ignore.
+// phpcs:disable PHPCompatibility.Attributes.NewAttributes
+
 /**
  * Test class for Totara tool_heartbeat\check\dirsizes
  *
