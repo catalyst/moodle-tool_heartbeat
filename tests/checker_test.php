@@ -16,6 +16,11 @@
 
 namespace tool_heartbeat;
 
+use PHPUnit\Framework\Attributes\CoversClass;
+
+// PHPUnit attributes are plain comments on PHP < 8.0, so the PHPCompatibility warning is safe to ignore.
+// phpcs:disable PHPCompatibility.Attributes.NewAttributes
+
 /**
  * Test class for tool_heartbeat\checker
  *
@@ -23,8 +28,8 @@ namespace tool_heartbeat;
  * @author    Matthew Hilton <matthewhilton@catalyst-au.net>
  * @copyright 2023, Catalyst IT
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- * @covers    \tool_heartbeat\checker
  */
+#[CoversClass(checker::class)]
 final class checker_test extends \advanced_testcase {
     /**
      * Tests get_check_messages function
@@ -102,21 +107,23 @@ final class checker_test extends \advanced_testcase {
 
     /**
      * Tests determine_nagios_level function
-     * @param array $levels
-     * @param int $expectedlevel
-     * @dataProvider determine_nagios_level_provider
+     *
+     * The plugin supports Moodle versions that ignore PHPUnit attributes, so the
+     * provider is iterated directly rather than via #[DataProvider].
      */
-    public function test_determine_nagios_level(array $levels, int $expectedlevel): void {
-        // Generate a series of dummy messages with the given levels.
-        $messages = array_map(function ($level) {
-            $msg = new resultmessage();
-            $msg->level = $level;
-            return $msg;
-        }, $levels);
+    public function test_determine_nagios_level(): void {
+        foreach (self::determine_nagios_level_provider() as $casename => $case) {
+            // Generate a series of dummy messages with the given levels.
+            $messages = array_map(function ($level) {
+                $msg = new resultmessage();
+                $msg->level = $level;
+                return $msg;
+            }, $case['levels']);
 
-        // Confirm the correct level outputted.
-        $level = checker::determine_nagios_level($messages);
-        $this->assertEquals($expectedlevel, $level);
+            // Confirm the correct level outputted.
+            $level = checker::determine_nagios_level($messages);
+            $this->assertEquals($case['expectedlevel'], $level, 'Case ' . $casename);
+        }
     }
 
     /**
@@ -168,13 +175,15 @@ final class checker_test extends \advanced_testcase {
 
     /**
      * Tests create_summary function
-     * @param array $messages
-     * @param string $expectedsummary
-     * @dataProvider create_summary_provider
+     *
+     * The plugin supports Moodle versions that ignore PHPUnit attributes, so the
+     * provider is iterated directly rather than via #[DataProvider].
      */
-    public function test_create_summary(array $messages, string $expectedsummary): void {
-        $summary = checker::create_summary($messages);
-        $this->assertEquals($expectedsummary, $summary);
+    public function test_create_summary(): void {
+        foreach (self::create_summary_provider() as $casename => $case) {
+            $summary = checker::create_summary($case['messages']);
+            $this->assertEquals($case['expectedsummary'], $summary, 'Case ' . $casename);
+        }
     }
 
 
@@ -210,12 +219,13 @@ final class checker_test extends \advanced_testcase {
     /**
      * Tests the html to text
      *
-     * @param string $html Input HTML string.
-     * @param string $text Expected plain text output.
-     * @dataProvider process_title_and_message_provider
+     * The plugin supports Moodle versions that ignore PHPUnit attributes, so the
+     * provider is iterated directly rather than via #[DataProvider].
      */
-    public function test_process_title_and_message(string $html, string $text): void {
-        [$title, $actual] = checker::process_title_and_message('title', 'message', $html);
-        $this->assertEquals($text, $actual);
+    public function test_process_title_and_message(): void {
+        foreach (self::process_title_and_message_provider() as $casename => $case) {
+            [$title, $actual] = checker::process_title_and_message('title', 'message', $case['html']);
+            $this->assertEquals($case['text'], $actual, 'Case ' . $casename);
+        }
     }
 }

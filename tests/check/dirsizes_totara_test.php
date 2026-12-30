@@ -16,7 +16,11 @@
 
 namespace tool_heartbeat\check;
 
+use PHPUnit\Framework\Attributes\CoversMethod;
 use tool_heartbeat\check\dirsizes;
+
+// PHPUnit attributes are plain comments on PHP < 8.0, so the PHPCompatibility warning is safe to ignore.
+// phpcs:disable PHPCompatibility.Attributes.NewAttributes
 
 /**
  * Test class for Totara tool_heartbeat\check\dirsizes
@@ -25,9 +29,8 @@ use tool_heartbeat\check\dirsizes;
  * @author    Alex Damsted <alexdamsted@catalyst-au.net>
  * @copyright 2025, Catalyst IT
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- *
- * @coversDefaultClass \tool_heartbeat\check\dirsizes
  */
+#[CoversMethod(dirsizes::class, 'get_directory_size_totara')]
 final class dirsizes_totara_test extends \advanced_testcase {
     protected function setUp(): void {
         parent::setUp();
@@ -36,8 +39,6 @@ final class dirsizes_totara_test extends \advanced_testcase {
 
     /**
      * Ensure get_directory_size_totara counts file sizes correctly.
-     *
-     * @covers ::get_directory_size_totara
      */
     public function test_dirsize_totara_counts_files(): void {
         global $CFG;
@@ -55,8 +56,6 @@ final class dirsizes_totara_test extends \advanced_testcase {
 
     /**
      * Ensure get_directory_size_totara counts nested files in subdirectories.
-     *
-     * @covers ::get_directory_size_totara
      */
     public function test_dirsize_totara_counts_nested_files(): void {
         global $CFG;
